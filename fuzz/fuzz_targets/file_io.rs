@@ -22,7 +22,6 @@ use vortex_fuzz::FuzzFileAction;
 use vortex_fuzz::RUNTIME;
 use vortex_fuzz::SESSION;
 use vortex_fuzz::has_duplicate_field_names;
-use vortex_fuzz::has_nullable_struct;
 
 fuzz_target!(|fuzz: FuzzFileAction| -> Corpus {
     let FuzzFileAction {
@@ -33,7 +32,7 @@ fuzz_target!(|fuzz: FuzzFileAction| -> Corpus {
     } = fuzz;
     let array_data = array;
 
-    if has_nullable_struct(array_data.dtype()) || has_duplicate_field_names(array_data.dtype()) {
+    if has_duplicate_field_names(array_data.dtype()) {
         return Corpus::Reject;
     }
 
