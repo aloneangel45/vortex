@@ -36,6 +36,8 @@ pub mod compress;
 pub mod error;
 pub mod fsst_like;
 mod row;
+#[cfg(feature = "native")]
+mod variant;
 
 // File module only available for native builds (requires vortex-file which uses tokio)
 #[cfg(not(target_arch = "wasm32"))]
